@@ -105,13 +105,14 @@ describe('MMLABCTransformer', () => {
       expect(inlineScript?.script).not.toContain('mml2abc@')
     })
 
-    it('should use chord2mml from CDN without version tag', () => {
+    it('should follow the latest chord2mml release', () => {
       const plugin = MMLABCTransformer()
       const resources = plugin.externalResources!(mockBuildCtx)
 
       const inlineScript = resources.js!.find(js => js.contentType === 'inline')
-      expect(inlineScript?.script).toContain('cat2151/chord2mml/dist/chord2mml.js')
-      expect(inlineScript?.script).not.toContain('chord2mml@')
+      expect(inlineScript?.script).toContain('https://cdn.jsdelivr.net/gh/cat2151/chord2mml@latest/dist/chord2mml.js')
+      expect(inlineScript?.script).not.toContain('script.integrity')
+      expect(inlineScript?.script).toContain("script.crossOrigin = 'anonymous'")
     })
 
     it('should include theme detection and switching code', () => {

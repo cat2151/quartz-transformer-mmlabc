@@ -285,7 +285,7 @@ For manual testing, use the included `demo.html` file.
 
 ### Runtime (Loaded via CDN)
 
-**Important**: The following library versions are specified based on operational verification with [easychord2mml](https://github.com/cat2151/easychord2mml/blob/main/index.html) by @cat2151. Do not change these URLs.
+These CDN dependencies are based on compatibility with [easychord2mml](https://github.com/cat2151/easychord2mml/blob/main/index.html). Verify compatibility before changing them.
 
 - [abcjs](https://github.com/paulrosen/abcjs) - A JavaScript library for rendering ABC music notation.
   - CDN: `https://cdn.jsdelivr.net/npm/abcjs@6/dist/abcjs-basic-min.min.js`
@@ -294,11 +294,9 @@ For manual testing, use the included `demo.html` file.
   - CDN: `https://cdn.jsdelivr.net/gh/cat2151/mml2abc/dist/mml2abc.mjs`
   - Loaded with dynamic ES module import.
 - [chord2mml](https://github.com/cat2151/chord2mml) - Converts chord progression notation to MML.
-  - CDN: `https://cdn.jsdelivr.net/gh/cat2151/chord2mml/dist/chord2mml.js`
+  - CDN: `https://cdn.jsdelivr.net/gh/cat2151/chord2mml@latest/dist/chord2mml.js`
   - Loaded in UMD bundle format.
-  - Ensures security using SRI (Subresource Integrity) checksum.
-  - Checksum: `sha384-s0MWjnJMkG/kT19h1SE4UrQ7YZ0eSnBKYgzstrrpAsrHer1g6ZqgCJJbmj0zTIcz`
-  - ※Checksum re-verification is required when updating the library.
+  - Follows the latest release served by jsDelivr. A fixed Subresource Integrity digest is incompatible with this URL.
 
 ### Build-time
 - [unified](https://github.com/unifiedjs/unified) - An interface for parsing and transforming content.

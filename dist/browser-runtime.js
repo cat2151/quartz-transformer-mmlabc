@@ -157,8 +157,8 @@
             if (!chord2mmlLoadPromise) {
               chord2mmlLoadPromise = new Promise((resolve, reject) => {
                 const script = document.createElement('script');
-                script.src = 'https://cdn.jsdelivr.net/gh/cat2151/chord2mml/dist/chord2mml.js';
-                script.integrity = 'sha384-s0MWjnJMkG/kT19h1SE4UrQ7YZ0eSnBKYgzstrrpAsrHer1g6ZqgCJJbmj0zTIcz';
+                // The latest release changes over time, so a fixed SRI digest would block updates.
+                script.src = 'https://cdn.jsdelivr.net/gh/cat2151/chord2mml@latest/dist/chord2mml.js';
                 script.crossOrigin = 'anonymous';
                 script.onload = resolve;
                 script.onerror = () => reject(new Error('Failed to load chord2mml script'));

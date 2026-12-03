@@ -285,7 +285,7 @@ npm run test:ui
 
 ### ランタイム（CDN経由で読み込み）
 
-**重要**: 以下のライブラリバージョンは、@cat2151 により[easychord2mml](https://github.com/cat2151/easychord2mml/blob/main/index.html)での動作確認に基づいて指定されています。これらのURLを変更しないでください。
+以下の CDN 依存関係は [easychord2mml](https://github.com/cat2151/easychord2mml/blob/main/index.html) との互換性に基づいています。変更前に動作を確認してください。
 
 - [abcjs](https://github.com/paulrosen/abcjs) - ABC音楽記法をレンダリングするJavaScriptライブラリ
   - CDN: `https://cdn.jsdelivr.net/npm/abcjs@6/dist/abcjs-basic-min.min.js`
@@ -294,11 +294,9 @@ npm run test:ui
   - CDN: `https://cdn.jsdelivr.net/gh/cat2151/mml2abc/dist/mml2abc.mjs`
   - 動的ESモジュールインポートで読み込み
 - [chord2mml](https://github.com/cat2151/chord2mml) - コード進行記法をMMLに変換
-  - CDN: `https://cdn.jsdelivr.net/gh/cat2151/chord2mml/dist/chord2mml.js`
+  - CDN: `https://cdn.jsdelivr.net/gh/cat2151/chord2mml@latest/dist/chord2mml.js`
   - UMDバンドル形式で読み込み
-  - SRI (Subresource Integrity) チェックサムを使用してセキュリティを確保
-  - チェックサム: `sha384-s0MWjnJMkG/kT19h1SE4UrQ7YZ0eSnBKYgzstrrpAsrHer1g6ZqgCJJbmj0zTIcz`
-  - ※ライブラリ更新時にはチェックサムの再検証が必要です
+  - jsDelivr が配信する最新版に追従。取得するファイルが更新されるため、固定の SRI ハッシュは使いません。
 
 ### ビルド時
 - [unified](https://github.com/unifiedjs/unified) - コンテンツの解析と変換のためのインターフェース

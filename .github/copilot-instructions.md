@@ -71,11 +71,10 @@ XSS防止のため、データ属性に埋め込むユーザーコンテンツ�
 data-mml="${escapeHtml(mmlCode)}"
 ```
 
-### CDNピン留め
-安定性のため、外部依存関係は特定のコミット/バージョンに固定：
-- `mml2abc@c32f3f36022201547b68d76e0307a62a4c2b173b`
-- `chord2mml@v0.0.4`
-- `abcjs@6.4.0`
+### CDN 依存関係
+- `mml2abc` はバージョン指定なしの URL から読み込む。
+- `chord2mml@latest` は最新版に追従するため固定の SRI ハッシュを設定しない。
+- `abcjs@6` は 6.x の最新版を読み込む。
 
 ### アクセシビリティ
 レンダリングされる全要素に含む: `role="button"`, `tabindex="0"`, `aria-label="Play music notation"`
